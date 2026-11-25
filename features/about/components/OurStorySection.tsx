@@ -75,9 +75,7 @@ export default function OurStorySection({
               transition={{ duration: 0.65 }}
               className="mt-7 max-w-xl text-base leading-8 text-slate-600 lg:text-lg"
             >
-              {content.description} The charity aspect is geared towards a
-              sustainable livelihood for the orphans, widows, less privileged
-              and the low lives.
+              {content.description}
             </motion.p>
 
             <motion.div
@@ -144,7 +142,7 @@ export default function OurStorySection({
               >
                 <Image
                   src={content.image}
-                  
+
                   alt={content.imageAlt}
                   fill
                   sizes="(min-width: 1280px) 560px, (min-width: 1024px) calc((100vw - 160px) / 2), (min-width: 624px) 576px, calc(100vw - 48px)"
