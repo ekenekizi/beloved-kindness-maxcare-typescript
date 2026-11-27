@@ -54,7 +54,6 @@ const BookPage = forwardRef<HTMLElement, BookPageProps>(function BookPage(
 
           <div className="story-photo">
             <Image
-              
               src={story.image}
 
               alt={story.imageAlt ?? ""}

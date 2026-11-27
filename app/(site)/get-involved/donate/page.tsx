@@ -55,7 +55,7 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
   const initialCause = selectedCause?.label ?? donationCauses[0].label;
   return (
     <div className="bg-background pt-24 text-foreground">
-      <div className="mx-auto max-w-[1120px] px-5 py-12 sm:px-6 sm:py-16 lg:px-10">
+      <div className="mx-auto max-w-[1120px] px-5 py-6 sm:px-6 sm:py-10 lg:px-10 lg:py-16">
         {paymentReference && (
           <DonationPaymentStatus
             key={`${paymentReference}-${checkoutCancelled}`}
@@ -63,10 +63,10 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
             checkoutCancelled={checkoutCancelled}
           />
         )}
-        <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
-          <Reveal as="header" className="min-w-0">
+        <div className="grid min-w-0 items-start gap-7 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-8">
+          <Reveal as="header" className="min-w-0 lg:col-start-1 lg:row-start-1">
             <SectionLabel>{content.hero.label}</SectionLabel>
-            <h1 className="mt-5 font-serif text-[clamp(2.3rem,5vw,3.65rem)] leading-[1.04] font-black tracking-[-0.055em] uppercase">
+            <h1 className="mt-3 font-serif text-[clamp(1.75rem,7vw,2.3rem)] leading-[1.04] font-black tracking-[-0.055em] uppercase sm:mt-5 sm:text-[clamp(2.3rem,5vw,3.65rem)]">
               {content.hero.heading}
               <br />
               <span className="text-primary">
@@ -77,10 +77,21 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
                 ))}
               </span>
             </h1>
-            <p className="mt-6 max-w-[430px] text-base leading-8 text-muted">
+            <p className="mt-3 max-w-[430px] text-sm leading-6 text-muted sm:mt-6 sm:text-base sm:leading-8">
               {content.hero.description}
             </p>
-            <figure className="relative mt-8 pb-7">
+          </Reveal>
+
+          <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <DonationForm
+              key={`${initialAmount}-${initialCause}`}
+              initialAmount={initialAmount}
+              initialCause={initialCause}
+              intro={content.formIntro}
+            />
+          </div>
+
+          <Reveal as="figure" className="relative min-w-0 pb-7 lg:col-start-1 lg:row-start-2">
               <div className="relative h-[290px] overflow-hidden rounded-[1.75rem] sm:h-[340px] lg:h-[290px]">
                 <Image
                   src={content.hero.image}
@@ -110,15 +121,7 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
                   </span>
                 </div>
               </figcaption>
-            </figure>
           </Reveal>
-
-          <DonationForm
-            key={`${initialAmount}-${initialCause}`}
-            initialAmount={initialAmount}
-            initialCause={initialCause}
-            intro={content.formIntro}
-          />
         </div>
       </div>
 

@@ -129,6 +129,35 @@ test("membership endpoint sends validated details to the configured inbox", asyn
   assert.equal(m.calls[0].payload.replyTo, membership.email);
   assert.ok(m.calls[0].payload.text.includes(membership.motivation));
 });
+
+test("short volunteer applications can omit all additional personal details", async (t) => {
+  environment(t);
+  const m = modules();
+  const { POST } = m.load("app/api/membership/route.ts");
+  const essentials = {
+    fullName: membership.fullName,
+    email: membership.email,
+    phone: membership.phone,
+    countryOfResidence: membership.countryOfResidence,
+    stateOfResidence: membership.stateOfResidence,
+    consent: true,
+  };
+  const response = await POST(request(envelope(essentials)));
+  assert.equal(response.status, 200);
+  assert.equal(m.calls.length, 1);
+  assert.equal(m.calls[0].payload.replyTo, essentials.email);
+  assert.ok(m.calls[0].payload.text.includes("Not provided"));
+
+  const { validateMembership, SubmissionError } = m.load("lib/enquiries/validation.ts");
+  // Optional fields remain validated when provided; essential location is required.
+  for (const invalid of [
+    { ...essentials, employmentStatus: "unknown" },
+    { ...essentials, referralSource: "unknown" },
+    { ...essentials, countryOfOrigin: [] },
+    { ...essentials, countryOfResidence: "" },
+    { ...essentials, stateOfResidence: "" },
+  ]) assert.throws(() => validateMembership(invalid), SubmissionError);
+});
 test("partnership endpoint includes only selected support areas", async (t) => {
   environment(t);
   const m = modules();

@@ -85,10 +85,11 @@ export function validateMembership(input: unknown): ValidatedEnquiry {
     ["countryOfResidence", "Country of residence"],
     ["stateOfResidence", "State of residence"],
   ]) {
-    const value = text(data, key, label);
+    const required = key !== "countryOfOrigin" && key !== "stateOfOrigin";
+    const value = text(data, key, label, required);
     if (key === "fullName" && value.length < 2)
       throw new SubmissionError("Please enter your full name.");
-    fields.push({ label, value });
+    fields.push({ label, value: value || "Not provided" });
   }
   fields.push({ label: "Email", value: replyTo });
   fields.push({
@@ -99,7 +100,7 @@ export function validateMembership(input: unknown): ValidatedEnquiry {
         "gender",
         "Gender",
         ["Male", "Female", "Prefer not to say"],
-        true,
+        false,
       ) || "Not provided",
   });
   fields.push({
@@ -116,8 +117,8 @@ export function validateMembership(input: unknown): ValidatedEnquiry {
         "Retired",
         "Prefer not to say",
       ],
-      true,
-    ),
+      false,
+    ) || "Not provided",
   });
   fields.push({
     label: "Referral source",
@@ -133,8 +134,8 @@ export function validateMembership(input: unknown): ValidatedEnquiry {
         "Church or organization",
         "Other",
       ],
-      true,
-    ),
+      false,
+    ) || "Not provided",
   });
   fields.push({
     label: "Motivation",

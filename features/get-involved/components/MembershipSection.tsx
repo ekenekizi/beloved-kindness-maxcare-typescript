@@ -107,6 +107,9 @@ const selectFields = [
   },
 ] as const;
 
+const residenceFields = locationFields.filter(({ name }) => name.endsWith("Residence"));
+const originFields = locationFields.filter(({ name }) => name.endsWith("Origin"));
+
 const reviewFields = [
   { name: "fullName", label: "Full name" },
   { name: "email", label: "Email" },
@@ -115,7 +118,7 @@ const reviewFields = [
   ...locationFields,
   { name: "employmentStatus", label: "Employment status" },
   { name: "referralSource", label: "How you heard about us" },
-  { name: "motivation", label: "Why you would like to join" },
+  { name: "motivation", label: "Your interests and skills" },
 ] as const;
 
 const inputClass =
@@ -135,7 +138,7 @@ function FormField({
     <div className="min-w-0">
       <label
         htmlFor={id}
-        className="mb-1.5 block text-xs font-semibold text-[#102452]"
+        className="mb-1.5 block text-sm font-semibold text-[#102452]"
       >
         {label}{" "}
         {optional ? (
@@ -199,6 +202,7 @@ export default function MembershipSection({
   const [isSending, setIsSending] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [additionalOpen, setAdditionalOpen] = useState(false);
   const reviewRef = useFormStepFocus<HTMLHeadingElement>(review);
   const successRef = useFormStepFocus<HTMLParagraphElement>(submitted);
 
@@ -379,7 +383,7 @@ export default function MembershipSection({
             <Reveal
               as="div"
               image
-              className="relative h-80 overflow-hidden rounded-t-[2rem] sm:h-[420px] lg:hidden"
+              className="relative h-48 overflow-hidden rounded-t-[2rem] sm:h-64 lg:hidden"
             >
               <Image
                 src={content.image}
@@ -415,7 +419,14 @@ export default function MembershipSection({
               <form
                 noValidate
                 onSubmit={(event) => {
-                  void handleSubmit(reviewApplication)(event);
+                  void handleSubmit(reviewApplication, (validationErrors) => {
+                    const optionalFields = ["gender", "countryOfOrigin", "stateOfOrigin", "employmentStatus", "referralSource"] as const;
+                    const invalidField = optionalFields.find((name) => validationErrors[name]);
+                    if (invalidField) {
+                      setAdditionalOpen(true);
+                      requestAnimationFrame(() => setFocus(invalidField));
+                    }
+                  })(event);
                 }}
                 hidden={review !== null}
                 className="space-y-7"
@@ -507,33 +518,14 @@ export default function MembershipSection({
                       </FormField>
                     </div>
 
-                    <FormField
-                      id={fieldId("gender")}
-                      label="Gender"
-                      error={errors.gender}
-                    >
-                      <select
-                        id={fieldId("gender")}
-                        className={inputClass}
-                        {...register("gender", {
-                          required: "Please select an option.",
-                        })}
-                        {...fieldA11y("gender")}
-                      >
-                        <option value="">Select an option</option>
-                        <option>Male</option>
-                        <option>Female</option>
-                        <option>Prefer not to say</option>
-                      </select>
-                    </FormField>
                   </div>
                 </FormGroup>
 
                 <div className="h-px bg-slate-200" />
 
-                <FormGroup number="02" title="Where you are from">
+                <FormGroup number="02" title="Where you live">
                   <div className="grid gap-4 sm:grid-cols-2">
-                    {locationFields.map(({ name, label, placeholder }) => (
+                    {residenceFields.map(({ name, label, placeholder }) => (
                       <FormField
                         key={name}
                         id={fieldId(name)}
@@ -542,6 +534,8 @@ export default function MembershipSection({
                       >
                         <input
                           id={fieldId(name)}
+                          autoComplete={name === "countryOfResidence" ? "country-name" : "address-level1"}
+                          maxLength={150}
                           placeholder={placeholder}
                           className={inputClass}
                           {...register(name, {
@@ -559,46 +553,18 @@ export default function MembershipSection({
 
                 <div className="h-px bg-slate-200" />
 
-                <FormGroup number="03" title="Your story">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    {selectFields.map(({ name, label, options }) => (
-                      <FormField
-                        key={name}
-                        id={fieldId(name)}
-                        label={label}
-                        error={errors[name]}
-                      >
-                        <select
-                          id={fieldId(name)}
-                          className={inputClass}
-                          {...register(name, {
-                            required: "Please select an option.",
-                          })}
-                          {...fieldA11y(name)}
-                        >
-                          <option value="">Select an option</option>
-
-                          {options.map((option) => (
-                            <option key={option} value={option}>
-                              {option}
-                            </option>
-                          ))}
-                        </select>
-                      </FormField>
-                    ))}
-                  </div>
-
-                  <div className="mt-4">
+                <FormGroup number="03" title="How would you like to help?">
+                  <div>
                     <FormField
                       id={fieldId("motivation")}
-                      label="Why would you like to join?"
+                      label="Your interests and skills"
                       error={errors.motivation}
                       optional
                     >
                       <textarea
                         id={fieldId("motivation")}
                         rows={4}
-                        placeholder="Tell us what inspires you, and the skills or experience you would like to share."
+                        placeholder="For example: helping at outreach visits, tutoring, organising events, or sharing a professional skill."
                         className={`${inputClass} resize-y`}
                         {...register("motivation", {
                           maxLength: {
@@ -612,6 +578,42 @@ export default function MembershipSection({
                     </FormField>
                   </div>
                 </FormGroup>
+
+                <details
+                  open={additionalOpen}
+                  onToggle={(event) => setAdditionalOpen(event.currentTarget.open)}
+                  className="rounded-xl border border-slate-200 p-4"
+                >
+                  <summary className="cursor-pointer rounded-sm text-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                    Additional details (optional)
+                  </summary>
+                  <p className="mt-3 text-sm leading-6 text-slate-600">
+                    Share a little more if you wish. You can leave all of these questions blank.
+                  </p>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    <FormField id={fieldId("gender")} label="Gender" error={errors.gender} optional>
+                      <select id={fieldId("gender")} className={inputClass} {...register("gender")} {...fieldA11y("gender")}>
+                        <option value="">Select an option</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Prefer not to say</option>
+                      </select>
+                    </FormField>
+                    {originFields.map(({ name, label, placeholder }) => (
+                      <FormField key={name} id={fieldId(name)} label={label} error={errors[name]} optional>
+                        <input id={fieldId(name)} placeholder={placeholder} maxLength={150} className={inputClass} {...register(name)} {...fieldA11y(name)} />
+                      </FormField>
+                    ))}
+                    {selectFields.map(({ name, label, options }) => (
+                      <FormField key={name} id={fieldId(name)} label={label} error={errors[name]} optional>
+                        <select id={fieldId(name)} className={inputClass} {...register(name)} {...fieldA11y(name)}>
+                          <option value="">Select an option</option>
+                          {options.map((option) => <option key={option} value={option}>{option}</option>)}
+                        </select>
+                      </FormField>
+                    ))}
+                  </div>
+                </details>
 
                 <div>
                   <label className="flex items-start gap-3 text-xs leading-6 text-slate-600">
@@ -661,7 +663,7 @@ export default function MembershipSection({
                   </h4>
 
                   <dl className="mt-5 space-y-4">
-                    {reviewFields.map(({ name, label }) => (
+                    {reviewFields.filter(({ name }) => review[name]?.trim()).map(({ name, label }) => (
                       <div key={name}>
                         <dt className="text-xs text-slate-500">{label}</dt>
                         <dd className="mt-1 text-sm wrap-anywhere text-foreground">
