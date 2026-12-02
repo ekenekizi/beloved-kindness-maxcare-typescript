@@ -7,6 +7,7 @@ import { useRef, useState, type ChangeEvent } from "react";
 import { useForm } from "react-hook-form";
 import { ArrowRight, Gift, Heart, LoaderCircle } from "lucide-react";
 import ShareForm from "@/components/ui/ShareForm";
+import type { PaymentMode } from "@/lib/payments/payment-mode";
 import {
   defaultDonateContent,
   type DonationFormIntro,
@@ -42,6 +43,7 @@ const causes = donationCauses.map((cause) => cause.label);
 type DonationCauseLabel = (typeof donationCauses)[number]["label"];
 
 type DonationFormProps = {
+  paymentMode?: PaymentMode;
   intro?: DonationFormIntro;
   initialAmount?: number;
   initialCause?: DonationCauseLabel;
@@ -60,6 +62,7 @@ const inputClass =
   "min-h-12 w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-3 text-base text-foreground transition placeholder:text-slate-400 focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export default function DonationForm({
+  paymentMode = "test",
   intro = defaultDonateContent.formIntro,
   initialAmount = 10000,
   initialCause = donationCauses[0].label,
@@ -191,7 +194,7 @@ export default function DonationForm({
     setCheckoutError("");
 
     try {
-      const checkoutAttempt = await getCheckoutAttempt(details);
+      const checkoutAttempt = await getCheckoutAttempt(details, paymentMode);
       const response = await fetch("/api/payments/initialize", {
         method: "POST",
         headers: {
@@ -199,6 +202,7 @@ export default function DonationForm({
         },
         body: JSON.stringify({
           ...donationDetails,
+          mode: paymentMode,
           requestId: checkoutAttempt.requestId,
         }),
         signal: AbortSignal.timeout(25000),
@@ -287,6 +291,7 @@ export default function DonationForm({
       <div className="mt-5  inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-xs font-medium text-primary">
         <Gift size={15} aria-hidden="true" />
         One-time donation · NGN
+        {paymentMode === "test" && <span className="font-semibold">· Test mode</span>}
       </div>
       <span className="md:ml-4">
         <ShareForm
@@ -520,8 +525,9 @@ export default function DonationForm({
           </p>
 
           <p className="mt-3 text-xs leading-6 text-muted">
-            Test mode: checkout uses simulated payments. No real money is
-            charged.
+            {paymentMode === "test"
+              ? "Test mode: checkout uses simulated payments. No real money is charged."
+              : "You will complete your donation securely on Paystack."}
           </p>
 
           {checkoutError && (

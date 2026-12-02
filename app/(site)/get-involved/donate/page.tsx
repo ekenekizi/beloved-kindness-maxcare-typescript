@@ -7,6 +7,7 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import { getDonateContent } from "@/sanity/lib/get-donate-content";
 import DonationForm from "@/features/get-involved/components/DonationForm";
 import DonationPaymentStatus from "@/features/get-involved/components/DonationPaymentStatus";
+import { getPaymentMode } from "@/lib/payments/config";
 
 export const metadata: Metadata = {
   title: "Donate",
@@ -29,6 +30,7 @@ type DonatePageProps = {
 };
 
 export default async function DonatePage({ searchParams }: DonatePageProps) {
+  const paymentMode = getPaymentMode();
   const [query, content] = await Promise.all([
     searchParams,
     getDonateContent(),
@@ -84,7 +86,8 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
 
           <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <DonationForm
-              key={`${initialAmount}-${initialCause}`}
+              key={`${paymentMode}-${initialAmount}-${initialCause}`}
+              paymentMode={paymentMode}
               initialAmount={initialAmount}
               initialCause={initialCause}
               intro={content.formIntro}

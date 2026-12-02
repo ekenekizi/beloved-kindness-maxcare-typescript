@@ -2,6 +2,7 @@ import { donationCauses } from "@/features/get-involved/data/donation-options";
 import { randomUUID } from "node:crypto";
 import { getSql } from "@/lib/db";
 import { inspectCheckoutRetry } from "@/lib/payments/inspect-checkout-retry";
+import { getPaystackConfig, getPaymentAppUrl } from "@/lib/payments/config";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -19,10 +20,14 @@ export async function POST(request: Request) {
     );
   }
 
-  const { name, email, amount, cause, requestId } = body as Record<
+  const { name, email, amount, cause, requestId, mode: requestedMode = "test" } = body as Record<
     string,
     unknown
   >;
+
+  if (requestedMode !== "test" && requestedMode !== "live") {
+    return Response.json({ error: "Invalid checkout mode." }, { status: 400 });
+  }
 
   if (
     name != null &&
@@ -93,14 +98,17 @@ export async function POST(request: Request) {
   }
 
   try {
-    const secretKey = process.env.PAYSTACK_SECRET_KEY;
-    const appUrl = process.env.APP_URL;
+    const { mode, secretKey } = getPaystackConfig();
+    const appUrl = getPaymentAppUrl(mode);
 
-    // Keep this learning stage restricted to simulated payments.
-    if (!secretKey?.startsWith("sk_test_") || !appUrl) {
+    // An old test-mode tab must never silently start a real payment after deployment.
+    if (requestedMode !== mode) {
       return Response.json(
-        { error: "Test payment configuration is missing or invalid." },
-        { status: 503 },
+        {
+          error: "The payment mode changed. Refresh this page before continuing.",
+          code: "PAYMENT_MODE_CHANGED",
+        },
+        { status: 409 },
       );
     }
 
@@ -282,7 +290,8 @@ export async function POST(request: Request) {
 
       return Response.json(
         {
-          message: "Test checkout created.",
+          message: mode === "test" ? "Test checkout created." : "Checkout created.",
+          mode,
           reference: donation.reference,
           authorizationUrl: checkoutUrl.toString(),
           reused: false,

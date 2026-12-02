@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 import { verifyDonation } from "@/lib/payments/verify-donation";
+import { getPaystackConfig } from "@/lib/payments/config";
 
 export const runtime = "nodejs";
 
@@ -36,10 +37,10 @@ async function readPayload(request: Request): Promise<Buffer | null> {
 }
 
 export async function POST(request: Request) {
-  const secretKey = process.env.PAYSTACK_SECRET_KEY;
-
-  // Keep the current integration restricted to test payments.
-  if (!secretKey?.startsWith("sk_test_")) {
+  let secretKey: string;
+  try {
+    ({ secretKey } = getPaystackConfig());
+  } catch {
     return new Response("Payment configuration unavailable.", {
       status: 503,
     });

@@ -2,13 +2,15 @@ import "server-only";
 
 import { getSql } from "@/lib/db";
 import { verifyDonation } from "./verify-donation";
+import { getPaymentMode } from "./config";
 
 export async function inspectCheckoutRetry(
   reference: string,
 ): Promise<Response | null> {
+  const mode = getPaymentMode();
   function respond(data: object, status = 200) {
     return Response.json(
-      { ...data, reference },
+      { ...data, reference, mode },
       {
         status,
         headers: { "Cache-Control": "no-store" },
@@ -67,7 +69,7 @@ export async function inspectCheckoutRetry(
     }
 
     return respond({
-      message: "Existing test checkout reused.",
+      message: mode === "test" ? "Existing test checkout reused." : "Existing checkout reused.",
       authorizationUrl: checkoutUrl.toString(),
       reused: true,
     });

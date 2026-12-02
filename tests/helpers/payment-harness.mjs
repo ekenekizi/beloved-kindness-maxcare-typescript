@@ -7,6 +7,7 @@ import ts from "typescript";
 
 export const root = fileURLToPath(new URL("../../", import.meta.url));
 export const testSecret = "sk_test_fake_key_for_local_tests_only";
+export const liveSecret = "sk_live_fake_key_for_local_tests_only";
 export const reference = "BKM-11111111-1111-4111-8111-111111111111";
 export const requestId = "22222222-2222-4222-8222-222222222222";
 export const paidAt = "2026-10-01T12:00:00.000Z";
@@ -45,13 +46,13 @@ export function postRequest(route, data, extraHeaders = {}) {
   });
 }
 
-export function webhookRequest(payload, signature) {
+export function webhookRequest(payload, signature, secretKey = testSecret) {
   const body = typeof payload === "string" ? payload : JSON.stringify(payload);
   const headers = { "content-type": "application/json" };
   if (signature !== null) {
     headers["x-paystack-signature"] =
       signature ??
-      nodeCrypto.createHmac("sha512", testSecret).update(body).digest("hex");
+      nodeCrypto.createHmac("sha512", secretKey).update(body).digest("hex");
   }
   return new Request("http://localhost:3000/api/payments/webhook", {
     method: "POST",

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { clearCheckoutAttempt } from "../data/checkout-storage";
+import { getDonationConfirmation, type PaymentMode } from "@/lib/payments/payment-mode";
 
 type PaymentState = {
   status:
@@ -13,6 +14,7 @@ type PaymentState = {
     | "unconfirmed"
     | "error";
   message: string;
+  mode?: PaymentMode;
 };
 
 export default function DonationPaymentStatus({
@@ -57,12 +59,15 @@ export default function DonationPaymentStatus({
         if (controller.signal.aborted) return;
 
         if (result?.verified === true && result?.status === "successful") {
+          if (result.mode !== "test" && result.mode !== "live") {
+            throw new Error("The payment confirmation was incomplete. Please check again.");
+          }
           clearCheckoutAttempt(reference);
 
           setPayment({
             status: "success",
-            message:
-              "Your test donation has been confirmed. No real money was charged.",
+            message: getDonationConfirmation(result.mode).message,
+            mode: result.mode,
           });
         } else if (result?.status === "failed") {
           setPayment({
@@ -109,7 +114,7 @@ export default function DonationPaymentStatus({
 
   const headings = {
     checking: "Checking your payment…",
-    success: "Test donation confirmed",
+    success: payment.mode ? getDonationConfirmation(payment.mode).heading : "Donation confirmed",
     failed: "Payment unsuccessful",
     abandoned: "Checkout not completed",
     reversed: "Payment reversed",

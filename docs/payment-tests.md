@@ -24,7 +24,7 @@ The harness uses the same TypeScript-transpilation approach as the existing enqu
 
 - `tests/payments.test.mjs`: the test cases and assertions.
 - `tests/helpers/payment-harness.mjs`: isolated module loader, fake provider, SQL adapter and fixtures.
-- `tests/fixtures/payments-schema.sql`: the donations schema used locally. It matches the table and ALTER TABLE changes applied manually in Neon. Keep it in sync when the real schema changes. The tests never apply this file to Neon.
+- `database/donations.sql`: the initial donations schema for an empty database. The payment tests run this same SQL in memory; they never apply it to Neon.
 
 ## What the assertions cover
 
@@ -35,7 +35,9 @@ The harness uses the same TypeScript-transpilation approach as the existing enqu
 - A second confirmation completing between a request's initial read and its update. Success cannot be overwritten by a stale failure; reversal cannot be undone by a stale success.
 - Donor-name persistence, parameterized SQL, cancellation URL construction and validation failures.
 - Sequential and simultaneous checkout retries, changed payload rejection, atomic ownership and one donation per request ID.
-- Unclaimed, interrupted and uncertain initialization; failed URL persistence; trusted checkout URLs; test-key guards.
+- Unclaimed, interrupted and uncertain initialization; failed URL persistence; trusted checkout URLs; test/live mode and matching-key guards.
+- Simulated live checkout, verification and webhook signatures; mismatched environments; HTTPS return URLs; preview-deployment restrictions and stale form rejection.
+- Mode-aware confirmation text and browser checkout-attempt separation.
 - Browser request-ID persistence across a simulated module reload and cleanup of only the matching payment attempt.
 
 For example, the test named `a success recorded after the initial read cannot be overwritten by a late failure` inserts a pending donation, changes it to successful between the application's read and update, then runs the actual update with a stale provider failure. It checks that the API still returns success and the original payment timestamp remains intact.

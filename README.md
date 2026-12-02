@@ -1,6 +1,6 @@
 # Beloved Kindness Maxcare
 
-Next.js App Router website with Sanity Studio, Neon donation records, Paystack test checkout and Resend enquiry emails.
+Next.js App Router website with Sanity Studio, Neon donation records, Paystack checkout and Resend enquiry emails.
 
 ## Local development
 Use Node.js 24.x. Run npm ci, copy .env.example to .env.local and fill it with your own settings, then run npm run dev.
@@ -26,7 +26,7 @@ Tests mock email/payment providers and use an in-memory PostgreSQL-compatible da
 8. Add the custom domain through Vercel and apply the exact DNS records Vercel provides. Preserve the existing Resend TXT/CNAME records and mailbox records.
 
 ## Payment release status
-Payments are deliberately restricted to Paystack TEST keys and TEST transaction domains in code. A successful deployment does not enable real donations. Do not simply switch the secret to a live key: complete the live/test configuration change, Paystack approvals (including international acceptance), permanent webhook checks and a controlled live/settlement test separately.
+Payments default to TEST mode. Explicit test/live configuration now checks matching key prefixes and transaction domains across checkout, verification and webhooks. Keep `PAYSTACK_MODE=test` until the separate production database, Paystack approvals (including international acceptance), permanent webhook checks and a controlled live/settlement test are complete. See `docs/paystack-modes.md` for configuration and release boundaries.
 
 The enquiry limiter is currently a best-effort per-instance memory limit. Shared rate limiting is still needed for consistent limits across serverless instances. Payment review/reconciliation procedures also remain necessary before accepting real money.
 

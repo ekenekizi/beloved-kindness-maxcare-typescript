@@ -1,10 +1,15 @@
+import type { PaymentMode } from "@/lib/payments/payment-mode";
+
 const attemptPrefix = "bkm:checkout:";
 const referencePrefix = "bkm:payment-reference:";
 
 const uuidPattern =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export async function getCheckoutAttempt(details: string) {
+export async function getCheckoutAttempt(
+  details: string,
+  mode: PaymentMode = "test",
+) {
   // Identify matching details without storing the raw name or email.
   const digest = await crypto.subtle.digest(
     "SHA-256",
@@ -15,7 +20,7 @@ export async function getCheckoutAttempt(details: string) {
     .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("");
 
-  const storageKey = attemptPrefix + fingerprint;
+  const storageKey = `${attemptPrefix}${mode}:${fingerprint}`;
 
   let requestId = sessionStorage.getItem(storageKey);
 
@@ -45,7 +50,11 @@ export function clearCheckoutAttempt(reference: string) {
     const referenceKey = referencePrefix + reference;
     const storageKey = sessionStorage.getItem(referenceKey);
 
-    if (storageKey && /^bkm:checkout:[0-9a-f]{64}$/.test(storageKey)) {
+    // Also clean up old unscoped attempts when their test payment is confirmed.
+    if (
+      storageKey &&
+      /^bkm:checkout:(?:(?:test|live):)?[0-9a-f]{64}$/.test(storageKey)
+    ) {
       sessionStorage.removeItem(storageKey);
     }
 

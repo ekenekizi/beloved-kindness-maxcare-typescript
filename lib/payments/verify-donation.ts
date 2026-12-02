@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getSql } from "@/lib/db";
+import { getPaystackConfig } from "./config";
 
 function respond(data: object, status = 200) {
   return Response.json(data, {
@@ -18,14 +19,8 @@ export async function verifyDonation(reference: string) {
     return respond({ error: "Invalid donation reference." }, 400);
   }
 
-  const secretKey = process.env.PAYSTACK_SECRET_KEY;
-
-  // Keep this learning stage restricted to test payments.
-  if (!secretKey?.startsWith("sk_test_")) {
-    return respond({ error: "Test payment configuration is missing." }, 503);
-  }
-
   try {
+    const { mode, secretKey } = getPaystackConfig();
     const sql = getSql();
 
     const [donation] = await sql`
@@ -63,7 +58,7 @@ export async function verifyDonation(reference: string) {
 
     // Compare Paystack's information against our saved donation.
     if (
-      transaction.domain !== "test" ||
+      transaction.domain !== mode ||
       transaction.reference !== donation.reference ||
       transaction.currency !== donation.currency ||
       !Number.isSafeInteger(transaction.amount) ||
@@ -143,6 +138,7 @@ export async function verifyDonation(reference: string) {
       verified: updatedDonation.status === "successful",
       reference: updatedDonation.reference,
       status: updatedDonation.status,
+      mode,
       message: "Payment status checked.",
     });
   } catch {

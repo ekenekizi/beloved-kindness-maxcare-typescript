@@ -1,5 +1,8 @@
--- Local test schema matching the donations table built in Neon.
--- This file is applied only to an in-memory PGlite database by the tests.
+-- Initial donation schema for a NEW, EMPTY database.
+-- Check current_database() in Neon before running. Never apply over an existing table.
+-- No test records are copied. Payment tests also use this file in memory.
+BEGIN;
+
 CREATE TABLE donations (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   reference TEXT NOT NULL UNIQUE,
@@ -21,3 +24,5 @@ CREATE TABLE donations (
   provider_status TEXT,
   payment_last_checked_at TIMESTAMPTZ
 );
+
+COMMIT;

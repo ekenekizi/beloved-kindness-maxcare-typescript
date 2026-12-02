@@ -15,6 +15,8 @@ import {
   seedDonation,
   readDonation,
   memoryStorage,
+  testSecret,
+  liveSecret,
 } from "./helpers/payment-harness.mjs";
 
 let db;
@@ -23,7 +25,7 @@ before(
     db = await PGlite.create();
     await db.exec(
       fs.readFileSync(
-        path.join(root, "tests/fixtures/payments-schema.sql"),
+        path.join(root, "database/donations.sql"),
         "utf8",
       ),
     );
@@ -43,6 +45,13 @@ const initializePath = "app/api/payments/initialize/route.ts";
 const inspectPath = "lib/payments/inspect-checkout-retry.ts";
 const storagePath = "features/get-involved/data/checkout-storage.ts";
 const event = { event: "charge.success", data: { reference } };
+const liveEnvironment = {
+  PAYSTACK_MODE: "live",
+  PAYSTACK_SECRET_KEY: liveSecret,
+  APP_URL: "https://donations.example.com",
+  VERCEL_ENV: "production",
+};
+const liveGift = { ...gift, mode: "live" };
 const verifyRequest = () => postRequest("verify", { reference });
 const updates = (harness) =>
   harness.queries.filter((query) => /^\s*UPDATE/i.test(query.text));
@@ -53,6 +62,149 @@ async function countDonations() {
     (await db.query("SELECT COUNT(*) AS count FROM donations")).rows[0].count,
   );
 }
+
+for (const [label, env] of [
+  ["unknown mode", { PAYSTACK_MODE: "production" }],
+  ["empty mode", { PAYSTACK_MODE: "" }],
+  ["live key in explicit test mode", { PAYSTACK_MODE: "test", PAYSTACK_SECRET_KEY: liveSecret }],
+  ["test key in live mode", { ...liveEnvironment, PAYSTACK_SECRET_KEY: testSecret }],
+  ["missing key", { PAYSTACK_SECRET_KEY: undefined }],
+  ["empty key suffix", { PAYSTACK_SECRET_KEY: "sk_test_" }],
+  ["live mode on a Vercel preview", { ...liveEnvironment, VERCEL_ENV: "preview" }],
+]) {
+  test(`${label} disables all payment endpoints before provider or database access`, async () => {
+    const h = createHarness(db, { env });
+    for (const [route, request] of [
+      [initializePath, postRequest("initialize", gift)],
+      [verifyPath, verifyRequest()],
+      [webhookPath, webhookRequest(event)],
+    ]) {
+      assert.equal((await h.load(route).POST(request)).status, 503);
+    }
+    assert.equal(h.requests.length, 0);
+    assert.equal(h.queries.length, 0);
+  });
+}
+
+test("live checkout uses its matching key and HTTPS callback without test messaging", async () => {
+  const h = createHarness(db, { env: liveEnvironment });
+  const response = await h.load(initializePath).POST(postRequest("initialize", liveGift));
+  const result = await response.json();
+  assert.equal(response.status, 201);
+  assert.equal(result.mode, "live");
+  assert.equal(result.message, "Checkout created.");
+  const request = initializeCalls(h)[0];
+  assert.equal(request.init.headers.Authorization, `Bearer ${liveSecret}`);
+  const body = JSON.parse(request.init.body);
+  assert.equal(body.callback_url, "https://donations.example.com/get-involved/donate");
+  assert.ok(body.metadata.cancel_action.startsWith("https://donations.example.com/"));
+});
+
+test("live checkout rejects an HTTP return address before creating a donation", async () => {
+  const h = createHarness(db, { env: { ...liveEnvironment, APP_URL: "http://localhost:3000" } });
+  const response = await h.load(initializePath).POST(postRequest("initialize", liveGift));
+  assert.equal(response.status, 503);
+  assert.equal(h.requests.length, 0);
+  assert.equal(h.queries.length, 0);
+});
+
+test("live verification confirms only a matching live transaction", async () => {
+  await seedDonation(db);
+  const h = createHarness(db, { env: liveEnvironment, transaction: { domain: "live" } });
+  const response = await h.load(verifyPath).POST(verifyRequest());
+  const result = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(result.mode, "live");
+  assert.equal(result.verified, true);
+  assert.equal(h.requests[0].init.headers.Authorization, `Bearer ${liveSecret}`);
+  assert.equal((await readDonation(db)).status, "successful");
+});
+
+test("a test transaction cannot mark a live-mode donation as paid", async () => {
+  await seedDonation(db);
+  const h = createHarness(db, { env: liveEnvironment });
+  const response = await h.load(verifyPath).POST(verifyRequest());
+  assert.equal(response.status, 409);
+  assert.equal(updates(h).length, 0);
+  assert.equal((await readDonation(db)).status, "pending");
+});
+
+test("live webhook accepts the matching signature and verifies the live payment", async () => {
+  await seedDonation(db);
+  const h = createHarness(db, { env: liveEnvironment, transaction: { domain: "live" } });
+  const response = await h.load(webhookPath).POST(webhookRequest(event, undefined, liveSecret));
+  assert.equal(response.status, 200);
+  assert.equal((await readDonation(db)).status, "successful");
+});
+
+test("a test-key webhook signature cannot reach a live-mode payment", async () => {
+  const h = createHarness(db, { env: liveEnvironment });
+  const response = await h.load(webhookPath).POST(webhookRequest(event));
+  assert.equal(response.status, 401);
+  assert.equal(h.queries.length, 0);
+  assert.equal(h.requests.length, 0);
+});
+
+test("unconfigured deployments still use test mode and return the verified mode", async () => {
+  await seedDonation(db);
+  const h = createHarness(db);
+  const response = await h.load(verifyPath).POST(verifyRequest());
+  assert.equal((await response.json()).mode, "test");
+});
+
+test("live checkout retry retains the same reference and returns live wording", async () => {
+  await seedDonation(db, { checkout_url: checkoutUrl, checkout_state: "ready" });
+  const h = createHarness(db, { env: liveEnvironment });
+  const response = await h.load(initializePath).POST(postRequest("initialize", liveGift));
+  const result = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(result.reference, reference);
+  assert.equal(result.mode, "live");
+  assert.equal(result.message, "Existing checkout reused.");
+  assert.equal(initializeCalls(h).length, 0);
+});
+
+for (const requestedMode of [undefined, "test"]) {
+  test(`a stale ${requestedMode ?? "legacy"} form cannot initialize a live checkout`, async () => {
+    const h = createHarness(db, { env: liveEnvironment });
+    const response = await h.load(initializePath).POST(postRequest("initialize", { ...gift, mode: requestedMode }));
+    assert.equal(response.status, 409);
+    assert.equal((await response.json()).code, "PAYMENT_MODE_CHANGED");
+    assert.equal(h.queries.length, 0);
+    assert.equal(h.requests.length, 0);
+  });
+}
+
+test("the browser cannot enable live payments against a test-mode server", async () => {
+  const h = createHarness(db);
+  const response = await h.load(initializePath).POST(postRequest("initialize", liveGift));
+  assert.equal(response.status, 409);
+  assert.equal(h.queries.length, 0);
+  assert.equal(h.requests.length, 0);
+});
+
+test("confirmation copy clearly distinguishes simulated and real donations", () => {
+  const { getDonationConfirmation } = createHarness(db).load("lib/payments/payment-mode.ts");
+  const live = getDonationConfirmation("live");
+  const simulated = getDonationConfirmation("test");
+  assert.equal(live.heading, "Donation confirmed");
+  assert.doesNotMatch(live.message, /test|simulated|no real money/i);
+  assert.match(simulated.heading, /Test/);
+  assert.match(simulated.message, /No real money was charged/);
+});
+
+test("identical donor details use separate test and live browser checkout attempts", async () => {
+  const storage = memoryStorage();
+  const helper = createHarness(db, { sessionStorage: storage }).load(storagePath);
+  const testAttempt = await helper.getCheckoutAttempt(JSON.stringify(gift), "test");
+  const liveAttempt = await helper.getCheckoutAttempt(JSON.stringify(gift), "live");
+  assert.notEqual(testAttempt.requestId, liveAttempt.requestId);
+  assert.notEqual(testAttempt.storageKey, liveAttempt.storageKey);
+  helper.rememberCheckoutReference(reference, liveAttempt.storageKey);
+  helper.clearCheckoutAttempt(reference);
+  assert.equal(storage.getItem(liveAttempt.storageKey), null);
+  assert.equal(storage.getItem(testAttempt.storageKey), testAttempt.requestId);
+});
 
 test("signed webhook verifies payment and persists success using real PostgreSQL", async () => {
   await seedDonation(db);
