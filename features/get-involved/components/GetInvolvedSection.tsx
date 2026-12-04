@@ -94,7 +94,7 @@ function InvolvementCard({ option }: { option: InvolvementOption }) {
         {option.title}
       </h3>
 
-      <p className="mt-3 flex-1 text-sm leading-7 text-slate-600 sm:text-base lg:text-sm xl:text-base">
+      <p className="mt-3 flex-1 text-sm leading-[1.6] sm:leading-7 text-slate-600 sm:text-base lg:text-sm xl:text-base">
         {option.description}
       </p>
 
@@ -186,7 +186,7 @@ export default function GetInvolvedSection() {
             <span className="text-primary block lg:inline">the Change</span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+          <p className="mx-auto mt-5 max-w-xl text-base leading-[1.6] text-slate-600 sm:text-lg sm:leading-8">
             Together, we can restore hope, empower lives, and build stronger
             communities. There are many ways to get involved.
           </p>

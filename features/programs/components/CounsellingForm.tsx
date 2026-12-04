@@ -64,7 +64,7 @@ export default function CounsellingForm() {
         <div>
           <SectionLabel>A space to be heard</SectionLabel>
           <h2 id="counselling-heading" className="mt-5 font-serif text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Support for learning.<br /><span className="text-primary">Care for their wellbeing.</span></h2>
-          <p className="mt-5 text-base leading-8 text-muted">Alongside education support, our qualified counsellors offer a caring space for children and their families. A parent or legal guardian can request an initial conversation using this form.</p>
+          <p className="mt-5 text-base leading-[1.6] sm:leading-8 text-muted">Alongside education support, our qualified counsellors offer a caring space for children and their families. A parent or legal guardian can request an initial conversation using this form.</p>
           <ol className="mt-8 space-y-5">
             {[
               ["Request a conversation", "Share your contact details and your child's first name and age."],
@@ -73,11 +73,11 @@ export default function CounsellingForm() {
             ].map(([title, description], index) => (
               <li key={title} className="flex gap-4">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-primary">{index + 1}</span>
-                <div><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm leading-7 text-muted">{description}</p></div>
+                <div><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm leading-[1.6] sm:leading-7 text-muted">{description}</p></div>
               </li>
             ))}
           </ol>
-          <p className="mt-8 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-7 text-muted">This form requests contact; it does not book an appointment. It is not monitored for emergencies. If a child is in immediate danger, contact local emergency services or seek urgent in-person help.</p>
+          <p className="mt-8 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-[1.6] sm:leading-7 text-muted">This form requests contact; it does not book an appointment. It is not monitored for emergencies. If a child is in immediate danger, contact local emergency services or seek urgent in-person help.</p>
         </div>
 
         <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_16px_50px_rgba(19,44,64,0.06)] sm:p-8">
@@ -85,13 +85,13 @@ export default function CounsellingForm() {
             <div ref={successRef} tabIndex={-1} role="status" className="scroll-mt-32 rounded-2xl bg-green-50 p-6 outline-none">
               <HeartHandshake className="text-green-700" aria-hidden="true" />
               <h3 className="mt-4 font-serif text-2xl font-bold">Your request has been sent.</h3>
-              <p className="mt-3 text-sm leading-7 text-muted">Our team will contact you using the details you provided to discuss availability and next steps. An appointment has not yet been booked.</p>
+              <p className="mt-3 text-sm leading-[1.6] sm:leading-7 text-muted">Our team will contact you using the details you provided to discuss availability and next steps. An appointment has not yet been booked.</p>
             </div>
           ) : (
             <form onSubmit={submit}>
               <ShareForm title="Request child counselling with BKM" path="/programs/education#child-counselling" />
               <h3 className="font-serif text-2xl font-bold">Request child counselling</h3>
-              <p className="mt-2 text-sm leading-7 text-muted">For children under 18. All fields are required.</p>
+              <p className="mt-2 text-sm leading-[1.6] sm:leading-7 text-muted">For children under 18. All fields are required.</p>
               <fieldset disabled={busy} className="mt-6 space-y-5 disabled:opacity-70">
                 <legend className="sr-only">Parent and child contact request</legend>
                 <div className="sr-only" aria-hidden="true">
@@ -115,7 +115,7 @@ export default function CounsellingForm() {
                     </select>
                   </label>
                 </div>
-                <div id="counselling-privacy" className="rounded-xl bg-slate-50 p-4 text-sm leading-7 text-muted">
+                <div id="counselling-privacy" className="rounded-xl bg-slate-50 p-4 text-sm leading-[1.6] sm:leading-7 text-muted">
                   <ShieldCheck size={20} className="mb-2 text-primary" aria-hidden="true" />
                   These details will be emailed to our designated counselling contact to respond to your request. Do not submit diagnoses, counselling histories or sensitive documents. The counsellor will discuss any further information directly with you.
                 </div>

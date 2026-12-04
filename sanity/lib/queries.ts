@@ -72,7 +72,7 @@ export const teamPageQuery = defineQuery(`
 
 export const missionPageQuery = defineQuery(`
   *[_type == "missionPage" && _id == "mission-page"][0] {
-    label, heading, description,
+    vision, mission, label, heading, description,
     "objectives": coalesce(objectives[] { "id": _key, title, "points": coalesce(points, []) }, [])
   }
 `);

@@ -63,7 +63,7 @@ export default function MeetTeamSection({ content }: { content: TeamContent }) {
               {content.headingHighlight}
             </span>
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
+          <p className="mx-auto mt-6 max-w-xl text-sm leading-[1.6] sm:leading-7 text-slate-600 sm:text-base">
             {content.description}
           </p>
         </Reveal>
@@ -98,7 +98,7 @@ export default function MeetTeamSection({ content }: { content: TeamContent }) {
                 <p className="mt-5 text-[10px] font-semibold tracking-[0.16em] text-slate-500 uppercase">
                   Contribution
                 </p>
-                <p className="mt-2 mb-6 text-sm leading-6 text-slate-600">
+                <p className="mt-2 mb-6 text-sm leading-[1.6] sm:leading-6 text-slate-600">
                   {person.contribution}
                 </p>
                 <button
@@ -183,7 +183,7 @@ export default function MeetTeamSection({ content }: { content: TeamContent }) {
                   {member.role}
                 </p>
                 <h3 className="mt-7 font-serif text-xl font-bold">Biography</h3>
-                <div className="mt-3 space-y-4 text-sm leading-7 text-slate-600">
+                <div className="mt-3 space-y-4 text-sm leading-[1.6] sm:leading-7 text-slate-600">
                   {member.bio
                     .split(/\n\s*\n/)
                     .filter(Boolean)
@@ -195,7 +195,7 @@ export default function MeetTeamSection({ content }: { content: TeamContent }) {
                 </div>
                 <div className="mt-6 border-t border-slate-200 pt-5">
                   <h3 className="font-serif text-xl font-bold">Contribution</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                  <p className="mt-3 text-sm leading-[1.6] sm:leading-7 text-slate-600">
                     {member.contribution}
                   </p>
                 </div>

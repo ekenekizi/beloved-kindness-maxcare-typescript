@@ -278,7 +278,7 @@ export default function DonationForm({
             {intro.heading}
           </h2>
 
-          <p className="mt-2 text-sm leading-6 text-muted">
+          <p className="mt-2 text-sm leading-[1.6] sm:leading-6 text-muted">
             {intro.description}
           </p>
         </div>
@@ -499,7 +499,7 @@ export default function DonationForm({
           <ArrowRight size={18} aria-hidden="true" />
         </button>
 
-        <p className="mt-4 text-center text-xs leading-6 text-muted">
+        <p className="mt-4 text-center text-xs leading-[1.6] sm:leading-6 text-muted">
           A small act of kindness can be the beginning of something bigger.
         </p>
       </form>
@@ -514,24 +514,24 @@ export default function DonationForm({
             Your gift summary
           </h3>
 
-          <p className="mt-2 text-sm leading-6">
+          <p className="mt-2 text-sm leading-[1.6] sm:leading-6">
             {formatAmount(review.amount)} · One-time gift
           </p>
 
-          <p className="mt-1 text-sm leading-6">{review.cause}</p>
+          <p className="mt-1 text-sm leading-[1.6] sm:leading-6">{review.cause}</p>
 
-          <p className="mt-1 break-all text-sm leading-6 text-muted">
+          <p className="mt-1 break-all text-sm leading-[1.6] sm:leading-6 text-muted">
             {review.email}
           </p>
 
-          <p className="mt-3 text-xs leading-6 text-muted">
+          <p className="mt-3 text-xs leading-[1.6] sm:leading-6 text-muted">
             {paymentMode === "test"
               ? "Test mode: checkout uses simulated payments. No real money is charged."
               : "You will complete your donation securely on Paystack."}
           </p>
 
           {checkoutError && (
-            <p role="alert" className="mt-3 text-sm leading-6 text-red-700">
+            <p role="alert" className="mt-3 text-sm leading-[1.6] sm:leading-6 text-red-700">
               {checkoutError}
             </p>
           )}

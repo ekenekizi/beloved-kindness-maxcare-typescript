@@ -21,7 +21,7 @@ export default function ProgramSection({ content }: { content: HomeProgramsConte
               <span className="text-primary">{content.headingHighlight}</span>
             </h2>
 
-            <p className="mt-6 text-center text-base leading-7 text-slate-600 lg:text-lg">
+            <p className="mt-6 text-center text-base leading-[1.6] sm:leading-7 text-slate-600 lg:text-lg">
               {content.description}
             </p>
           </header>
@@ -36,8 +36,7 @@ export default function ProgramSection({ content }: { content: HomeProgramsConte
                 as="article"
                 key={program.id}
                 delay={index * 0.08}
-                hover
-                className={`bg-section-muted-thick overflow-hidden rounded-2xl border border-slate-200 ${
+                className={`bg-section-muted-thick translate-y-0 overflow-hidden rounded-2xl border border-slate-200 motion-safe:transition-[translate] motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:-translate-y-1 ${
                   isFeatured
                     ? "lg:col-span-2 lg:grid lg:grid-cols-2"
                     : "flex flex-col"
@@ -56,7 +55,7 @@ export default function ProgramSection({ content }: { content: HomeProgramsConte
                     {program.title}
                   </h3>
 
-                  <p className="mt-4 text-sm leading-6 text-slate-600">
+                  <p className="mt-4 text-sm leading-[1.6] sm:leading-6 text-slate-600">
                     {program.description}
                   </p>
 

@@ -23,7 +23,7 @@ export default function YouthDevelopmentSection({
               <span className="text-primary block">{content.headingHighlight}</span>
             </h2>
 
-            <p className="mt-6 max-w-xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8 lg:max-w-lg">
+            <p className="mt-6 max-w-xl text-sm leading-[1.6] text-slate-600 sm:text-base sm:leading-8 lg:max-w-lg">
               {content.description}
             </p>
 

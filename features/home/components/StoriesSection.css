@@ -322,6 +322,13 @@
 .stories-reading-view .story-page-inner {
   height: auto;
 }
+@media (width < 40rem) {
+  .stories-heading > p:last-child,
+  .story-journey dd,
+  .story-introduction > p {
+    line-height: 1.6;
+  }
+}
 @media (max-width: 767px) {
   .transformation-section {
     padding: 64px 12px 40px;

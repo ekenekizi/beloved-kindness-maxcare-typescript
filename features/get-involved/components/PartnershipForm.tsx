@@ -506,7 +506,7 @@ export default function PartnershipForm({
               {!orphanageSelected && (
                 <div className="mt-5 rounded-xl border-2 border-dashed border-blue-200 bg-blue-50 p-4">
                   <p className="text-sm font-semibold text-foreground">Orphanage homes is not selected</p>
-                  <p className="mt-1 text-sm leading-6 text-muted">Add this area to choose its support options. You can support both areas.</p>
+                  <p className="mt-1 text-sm leading-[1.6] sm:leading-6 text-muted">Add this area to choose its support options. You can support both areas.</p>
                   <button
                     type="button"
                     aria-controls="orphanage-support-fields"
@@ -589,7 +589,7 @@ export default function PartnershipForm({
               {!widowsSelected && (
                 <div className="mt-5 rounded-xl border-2 border-dashed border-blue-200 bg-blue-50 p-4">
                   <p className="text-sm font-semibold text-foreground">Widow empowerment is not selected</p>
-                  <p className="mt-1 text-sm leading-6 text-muted">Add this area to choose its support options. You can support both areas.</p>
+                  <p className="mt-1 text-sm leading-[1.6] sm:leading-6 text-muted">Add this area to choose its support options. You can support both areas.</p>
                   <button
                     type="button"
                     aria-controls="widow-support-fields"

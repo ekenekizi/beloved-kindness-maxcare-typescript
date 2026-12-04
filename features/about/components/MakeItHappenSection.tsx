@@ -37,7 +37,7 @@ export default function MakeItHappenSection({
             <span className="text-primary">{content.headingHighlight}</span>
           </h2>
 
-          <p className="mt-6 text-center text-base leading-7 text-slate-600 lg:text-lg">
+          <p className="mt-6 text-center text-base leading-[1.6] sm:leading-7 text-slate-600 lg:text-lg">
             {content.description}
           </p>
         </Reveal>

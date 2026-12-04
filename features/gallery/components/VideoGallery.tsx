@@ -49,7 +49,7 @@ export default function VideoGallery({
         <h2 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
           {unavailable ? "Our videos are temporarily unavailable." : "Our stories are coming to life."}
         </h2>
-        <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted sm:text-base">
+        <p className="mx-auto mt-5 max-w-xl text-sm leading-[1.6] sm:leading-7 text-muted sm:text-base">
           {unavailable
             ? "We couldn't load the videos. Please try again shortly, or explore our photo gallery."
             : "We have not added any videos yet. In the meantime, explore moments from our work in the photo gallery."}
@@ -58,7 +58,7 @@ export default function VideoGallery({
           <Images size={19} aria-hidden="true" /> Browse photos
         </button>
         {unavailable && <button type="button" onClick={() => window.location.reload()} className="ml-4 mt-4 rounded-lg px-4 py-3 text-sm font-semibold text-primary underline">Try again</button>}
-        <p className="mt-5 text-xs leading-6 text-muted">Real people. Meaningful moments.</p>
+        <p className="mt-5 text-xs leading-[1.6] sm:leading-6 text-muted">Real people. Meaningful moments.</p>
       </div>
     );
   }
@@ -120,7 +120,7 @@ export default function VideoGallery({
             {selected.captionsUrl && <track kind="captions" src={selected.captionsUrl} label="Captions" default />}
           </video>
           {playerError && <p role="alert" className="px-5 pt-4 text-sm text-amber-200">This video could not be played. Please close it and try again, or check your connection.</p>}
-          <p className="px-5 py-5 text-sm leading-7 text-slate-300">{selected.description}</p>
+          <p className="px-5 py-5 text-sm leading-[1.6] sm:leading-7 text-slate-300">{selected.description}</p>
         </>}
       </dialog>
     </div>

@@ -33,7 +33,7 @@ export default function ImpactSection({ content }: ImpactSectionProps) {
             {content.headingEnd}
           </h2>
 
-          <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 lg:text-lg">
+          <p className="mt-7 max-w-xl text-base leading-[1.6] sm:leading-8 text-slate-600 lg:text-lg">
             {content.description}
           </p>
 

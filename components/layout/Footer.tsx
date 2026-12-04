@@ -60,7 +60,7 @@ export default function Footer() {
           <Reveal as="div" className="max-w-md">
             <Logo />
 
-            <p className="mt-6 text-sm leading-7 sm:text-base">
+            <p className="mt-6 text-sm leading-[1.6] sm:leading-7 sm:text-base">
               Restoring hope and dignity through compassion, education and
               practical support for children, widows and communities across
               Nigeria.
@@ -173,7 +173,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 border-t border-white/10 py-6 sm:mt-16 lg:py-8">
-          <p className="text-xs leading-6 sm:text-sm">
+          <p className="text-xs leading-[1.6] sm:leading-6 sm:text-sm">
             © {year} Beloved Kindness Maxcare. All rights reserved.
           </p>
         </div>

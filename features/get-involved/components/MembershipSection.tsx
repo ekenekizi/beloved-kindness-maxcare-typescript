@@ -335,7 +335,7 @@ export default function MembershipSection({
                 </span>
               </h2>
 
-              <p className="mt-5 max-w-md text-sm leading-7 text-slate-600 lg:text-slate-200">
+              <p className="mt-5 max-w-md text-sm leading-[1.6] sm:leading-7 text-slate-600 lg:text-slate-200">
                 {content.description}
               </p>
 
@@ -355,7 +355,7 @@ export default function MembershipSection({
                           {title}
                         </h3>
 
-                        <p className="mt-1 text-xs leading-6 text-slate-600 lg:text-slate-200">
+                        <p className="mt-1 text-xs leading-[1.6] sm:leading-6 text-slate-600 lg:text-slate-200">
                           {description}
                         </p>
                       </div>
@@ -371,7 +371,7 @@ export default function MembershipSection({
                   aria-hidden="true"
                 />
 
-                <blockquote className="text-sm leading-7 text-[#183661] lg:text-white">
+                <blockquote className="text-sm leading-[1.6] sm:leading-7 text-[#183661] lg:text-white">
                   “{content.quote}”
                 </blockquote>
               </figure>
@@ -587,7 +587,7 @@ export default function MembershipSection({
                   <summary className="cursor-pointer rounded-sm text-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
                     Additional details (optional)
                   </summary>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">
+                  <p className="mt-3 text-sm leading-[1.6] sm:leading-6 text-slate-600">
                     Share a little more if you wish. You can leave all of these questions blank.
                   </p>
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -673,7 +673,7 @@ export default function MembershipSection({
                     ))}
                   </dl>
 
-                  <p className="mt-5 text-xs leading-6 text-slate-600">
+                  <p className="mt-5 text-xs leading-[1.6] sm:leading-6 text-slate-600">
                     You agreed to be contacted about membership and volunteering
                     opportunities.
                   </p>
@@ -717,7 +717,7 @@ export default function MembershipSection({
               {submitError && (
                 <p
                   role="alert"
-                  className="mt-5 rounded-xl bg-red-50 p-4 text-sm leading-6 text-red-700"
+                  className="mt-5 rounded-xl bg-red-50 p-4 text-sm leading-[1.6] sm:leading-6 text-red-700"
                 >
                   {submitError}
                 </p>
@@ -734,7 +734,7 @@ export default function MembershipSection({
                 </p>
               )}
 
-              <p className="mt-5 flex items-start justify-center gap-2 text-center text-xs leading-6 text-slate-500">
+              <p className="mt-5 flex items-start justify-center gap-2 text-center text-xs leading-[1.6] sm:leading-6 text-slate-500">
                 <LockKeyhole
                   size={14}
                   className="mt-1 shrink-0"

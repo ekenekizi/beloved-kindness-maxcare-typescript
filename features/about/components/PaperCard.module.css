@@ -1,0 +1,9 @@
+.card {
+  /* One thin sheet: colour covers the paper right up to its edge. */
+  border-radius: 1px;
+  background-image: linear-gradient(115deg, rgba(255, 255, 255, 0.18), transparent 55%, rgba(55, 46, 28, 0.035));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 1px 1px rgba(43, 38, 27, 0.18),
+    2px 7px 12px rgba(43, 38, 27, 0.1);
+}

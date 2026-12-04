@@ -1,4 +1,6 @@
 export type MissionContent = {
+  vision: string;
+  mission: string;
   label: string;
   heading: string;
   description: string;
@@ -6,6 +8,10 @@ export type MissionContent = {
 };
 
 export const defaultMissionContent: MissionContent = {
+  vision:
+    "To build a society that is emotionally, mentally, and spiritually stable, particularly among marginalised and vulnerable populations.",
+  mission:
+    "To improve quality of life and uphold the dignity of the unreached through charitable giving, orientation, enlightenment, and counselling. We are committed to advocating for their needs, empowering them, and restoring dignity to every life we touch.",
   label: "What Guides Our Work",
   heading: "Our objectives",
   description:

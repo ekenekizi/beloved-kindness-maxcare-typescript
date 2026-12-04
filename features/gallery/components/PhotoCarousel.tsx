@@ -400,7 +400,7 @@ export default function PhotoCarousel({
         </h2>
 
         {(activePhoto.description || description) && (
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-2 text-sm leading-[1.6] sm:leading-6 text-slate-600">
             {activePhoto.description || description}
           </p>
         )}

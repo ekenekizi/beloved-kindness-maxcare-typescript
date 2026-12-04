@@ -79,7 +79,7 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
                 ))}
               </span>
             </h1>
-            <p className="mt-3 max-w-[430px] text-sm leading-6 text-muted sm:mt-6 sm:text-base sm:leading-8">
+            <p className="mt-3 max-w-[430px] text-sm leading-[1.6] text-muted sm:mt-6 sm:text-base sm:leading-8">
               {content.hero.description}
             </p>
           </Reveal>
@@ -152,7 +152,7 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
               </h2>
             </div>
 
-            <p className="max-w-xs text-sm leading-7 text-muted">
+            <p className="max-w-xs text-sm leading-[1.6] sm:leading-7 text-muted">
               {content.care.description}
             </p>
           </Reveal>
@@ -176,7 +176,7 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
                     {title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-muted">
+                  <p className="mt-3 text-sm leading-[1.6] sm:leading-7 text-muted">
                     {description}
                   </p>
                 </Reveal>
@@ -195,7 +195,7 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
             {content.closing.heading}
           </h2>
 
-          <p className="mt-3 text-sm leading-7 text-muted">
+          <p className="mt-3 text-sm leading-[1.6] sm:leading-7 text-muted">
             {content.closing.description}
           </p>
         </div>

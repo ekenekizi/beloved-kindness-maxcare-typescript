@@ -41,7 +41,7 @@ export default async function PartnershipPage() {
               </span>
             </h1>
 
-            <p className="text-muted mt-6 max-w-[430px] text-base leading-8">
+            <p className="text-muted mt-6 max-w-[430px] text-base leading-[1.6] sm:leading-8">
               {content.hero.description}
             </p>
 

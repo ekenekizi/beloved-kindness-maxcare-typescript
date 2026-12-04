@@ -6,6 +6,8 @@ export const missionPageType = defineType({
   title: "Mission & Vision page",
   type: "document",
   initialValue: {
+    vision: defaultMissionContent.vision,
+    mission: defaultMissionContent.mission,
     label: defaultMissionContent.label,
     heading: defaultMissionContent.heading,
     description: defaultMissionContent.description,
@@ -19,6 +21,22 @@ export const missionPageType = defineType({
   },
   fields: [
     defineField({
+      name: "vision",
+      title: "Our Vision",
+      type: "text",
+      rows: 4,
+      description:
+        "Vision statement in the blue pinned card. Leave blank to use the foundation's approved wording.",
+    }),
+    defineField({
+      name: "mission",
+      title: "Our Mission",
+      type: "text",
+      rows: 6,
+      description:
+        "Mission statement in the yellow pinned card. Leave blank to use the foundation's approved wording.",
+    }),
+    defineField({
       name: "label",
       title: "Small label above the heading",
       type: "string",
@@ -26,7 +44,7 @@ export const missionPageType = defineType({
     }),
     defineField({
       name: "heading",
-      title: "Page heading",
+      title: "Objectives heading",
       type: "string",
       validation: (rule) => rule.required(),
     }),

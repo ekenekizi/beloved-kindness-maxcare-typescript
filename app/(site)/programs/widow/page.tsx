@@ -66,7 +66,7 @@ export default async function WidowPage() {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-[430px] text-base leading-8 text-muted">
+            <p className="mt-6 max-w-[430px] text-base leading-[1.6] sm:leading-8 text-muted">
               {content.hero.description}
             </p>
 
@@ -138,7 +138,7 @@ export default async function WidowPage() {
           />
 
           <div>
-            <p className="text-sm leading-6 font-semibold">
+            <p className="text-sm leading-[1.6] sm:leading-6 font-semibold">
               {content.schedule?.heading}
             </p>
 
@@ -166,7 +166,7 @@ export default async function WidowPage() {
                 {title}
               </h2>
 
-              <p className="col-start-2 mt-3 text-sm leading-7 text-muted">
+              <p className="col-start-2 mt-3 text-sm leading-[1.6] sm:leading-7 text-muted">
                 {description}
               </p>
             </Reveal>
@@ -195,14 +195,14 @@ export default async function WidowPage() {
                 ))}
               </h2>
 
-              <p className="mt-6 border-l-4 border-accent pl-5 font-serif text-xl leading-8 font-bold">
+              <p className="mt-6 border-l-4 border-accent pl-5 font-serif text-xl leading-[1.6] sm:leading-8 font-bold">
                 {content.purpose.quote}
               </p>
             </Reveal>
 
             <Reveal
               as="div"
-              className="space-y-5 text-base leading-8 text-muted"
+              className="space-y-5 text-base leading-[1.6] sm:leading-8 text-muted"
             >
               {content.purpose.paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
@@ -219,7 +219,7 @@ export default async function WidowPage() {
                 {content.donation.heading}
               </h3>
 
-              <p className="mt-3 max-w-lg text-sm leading-7 text-blue-100">
+              <p className="mt-3 max-w-lg text-sm leading-[1.6] sm:leading-7 text-blue-100">
                 {content.donation.description}
               </p>
             </div>
@@ -258,7 +258,7 @@ export default async function WidowPage() {
                 ))}
               </h2>
 
-              <p className="mt-4 text-sm leading-7 text-muted">
+              <p className="mt-4 text-sm leading-[1.6] sm:leading-7 text-muted">
                 {content.gallery.description || widowGallery.description}
               </p>
             </Reveal>
@@ -285,7 +285,7 @@ export default async function WidowPage() {
               {content.invitation.heading}
             </h2>
 
-            <p className="mt-3 text-sm leading-7 text-muted">
+            <p className="mt-3 text-sm leading-[1.6] sm:leading-7 text-muted">
               {content.invitation.description}
             </p>
           </div>

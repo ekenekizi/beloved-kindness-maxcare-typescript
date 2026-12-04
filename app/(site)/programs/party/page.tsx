@@ -65,7 +65,7 @@ export default async function ChristmasPartyPage() {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-[430px] text-base leading-8 text-muted">
+            <p className="mt-6 max-w-[430px] text-base leading-[1.6] sm:leading-8 text-muted">
               {content.hero.description}
             </p>
 
@@ -93,7 +93,7 @@ export default async function ChristmasPartyPage() {
             delay={0.12}
             className="mx-auto w-full min-w-0 max-w-xl"
           >
-            <div className="mb-3 flex items-center gap-2 text-xs leading-6 text-muted">
+            <div className="mb-3 flex items-center gap-2 text-xs leading-[1.6] sm:leading-6 text-muted">
               <Film
                 size={17}
                 aria-hidden="true"
@@ -149,7 +149,7 @@ export default async function ChristmasPartyPage() {
                 {title}
               </h2>
 
-              <p className="mt-3 text-sm leading-7 text-muted">{description}</p>
+              <p className="mt-3 text-sm leading-[1.6] sm:leading-7 text-muted">{description}</p>
             </Reveal>
           ))}
         </div>
@@ -176,14 +176,14 @@ export default async function ChristmasPartyPage() {
                 ))}
               </h2>
 
-              <p className="mt-6 border-l-4 border-accent pl-5 font-serif text-xl leading-8 font-bold">
+              <p className="mt-6 border-l-4 border-accent pl-5 font-serif text-xl leading-[1.6] sm:leading-8 font-bold">
                 {content.purpose.quote}
               </p>
             </Reveal>
 
             <Reveal
               as="div"
-              className="space-y-5 text-base leading-8 text-muted"
+              className="space-y-5 text-base leading-[1.6] sm:leading-8 text-muted"
             >
               {content.purpose.paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
@@ -200,7 +200,7 @@ export default async function ChristmasPartyPage() {
                 {content.donation.heading}
               </h3>
 
-              <p className="mt-3 max-w-lg text-sm leading-7 text-blue-100">
+              <p className="mt-3 max-w-lg text-sm leading-[1.6] sm:leading-7 text-blue-100">
                 {content.donation.description}
               </p>
             </div>
@@ -239,7 +239,7 @@ export default async function ChristmasPartyPage() {
                 ))}
               </h2>
 
-              <p className="mt-4 text-sm leading-7 text-muted">
+              <p className="mt-4 text-sm leading-[1.6] sm:leading-7 text-muted">
                 {content.gallery.description || christmasGallery.description}
               </p>
             </Reveal>
@@ -266,7 +266,7 @@ export default async function ChristmasPartyPage() {
               {content.invitation.heading}
             </h2>
 
-            <p className="mt-3 text-sm leading-7 text-muted">
+            <p className="mt-3 text-sm leading-[1.6] sm:leading-7 text-muted">
               {content.invitation.description}
             </p>
           </div>

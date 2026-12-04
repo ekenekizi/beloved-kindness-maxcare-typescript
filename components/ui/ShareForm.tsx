@@ -96,7 +96,7 @@ export default function ShareForm({
         <h3 className="mt-5 text-lg font-semibold">{title}</h3>
 
         {localPreview && (
-          <p className="mt-2 text-sm leading-6 text-muted">
+          <p className="mt-2 text-sm leading-[1.6] sm:leading-6 text-muted">
             Local preview: this link works on your device. Public sharing will
             work after the website is deployed.
           </p>

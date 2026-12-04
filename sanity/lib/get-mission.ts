@@ -23,5 +23,10 @@ export async function getMissionContent(): Promise<MissionContent> {
     )
   )
     return defaultMissionContent;
-  return content;
+  // Older published documents do not have these fields yet.
+  return {
+    ...content,
+    vision: content.vision?.trim() || defaultMissionContent.vision,
+    mission: content.mission?.trim() || defaultMissionContent.mission,
+  };
 }

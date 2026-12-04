@@ -146,7 +146,7 @@ export default function DonationPaymentStatus({
           {headings[payment.status]}
         </h2>
 
-        <p className="mt-2 text-sm leading-7 text-slate-700">
+        <p className="mt-2 text-sm leading-[1.6] sm:leading-7 text-slate-700">
           {payment.message}
         </p>
       </div>

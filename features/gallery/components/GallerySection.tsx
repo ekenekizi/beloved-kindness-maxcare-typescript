@@ -64,7 +64,7 @@ export default function GallerySection({
               : "Kindness, year after year."}
           </h1>
 
-          <p className={"mx-auto max-w-md text-slate-600 sm:text-base " + (view === "videos" ? "mt-3 text-[13px] leading-6" : "mt-5 text-sm leading-7")}>
+          <p className={"mx-auto max-w-md text-slate-600 sm:text-base " + (view === "videos" ? "mt-3 text-[13px] leading-[1.6] sm:leading-6" : "mt-5 text-sm leading-[1.6] sm:leading-7")}>
             {view === "videos"
               ? "Meet the people and moments bringing our mission to life."
               : "Explore the people, programs, and everyday moments that bring our mission to life."}

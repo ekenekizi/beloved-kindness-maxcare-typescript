@@ -58,7 +58,7 @@ export default async function VolunteerPage() {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-[430px] text-base leading-8 text-muted">
+            <p className="mt-6 max-w-[430px] text-base leading-[1.6] sm:leading-8 text-muted">
               {content.hero.description}
             </p>
 
@@ -134,7 +134,7 @@ export default async function VolunteerPage() {
                     {title}
                   </h2>
 
-                  <p className="mt-2 text-sm leading-7 text-muted">
+                  <p className="mt-2 text-sm leading-[1.6] sm:leading-7 text-muted">
                     {description}
                   </p>
                 </div>

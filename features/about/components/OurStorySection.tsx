@@ -73,7 +73,7 @@ export default function OurStorySection({
             <motion.p
               variants={copy}
               transition={{ duration: 0.65 }}
-              className="mt-7 max-w-xl text-base leading-8 text-slate-600 lg:text-lg"
+              className="mt-7 max-w-xl text-base leading-[1.6] sm:leading-8 text-slate-600 lg:text-lg"
             >
               {content.description}
             </motion.p>
